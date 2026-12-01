@@ -12,9 +12,8 @@
         "title": "NDVI Notebook",
         "description": "Notebook to calculate NDVI from Sentinel-2 data",
         "keywords": [
-            "NDVI",
-            "Sentinel-2",
-            "Remote Sensing"
+            "vegetation",
+            "ndvi"
         ],
         "language": "en",
         "license": "Apache-2.0",

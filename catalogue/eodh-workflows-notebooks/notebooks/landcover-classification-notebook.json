@@ -12,10 +12,8 @@
         "title": "Landcover Classification Notebook",
         "description": "Notebook to classify landcover from Sentinel-2 data",
         "keywords": [
-            "Landcover",
-            "Sentinel-2",
-            "Remote Sensing",
-            "Landcover Classification"
+            "land-cover",
+            "classification"
         ],
         "language": "en",
         "license": "Apache-2.0",

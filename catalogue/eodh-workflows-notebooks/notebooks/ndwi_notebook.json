@@ -12,9 +12,8 @@
         "title": "NDWI Notebook",
         "description": "Notebook to calculate NDWI from Sentinel-2 data",
         "keywords": [
-            "NDWI",
-            "Sentinel-2",
-            "Remote Sensing"
+            "water",
+            "ndwi"
         ],
         "language": "en",
         "license": "Apache-2.0",
