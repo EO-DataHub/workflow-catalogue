@@ -12,12 +12,8 @@
         "title": "SAVI",
         "description": "Calculates the Soil Adjusted Vegetation Index, (nir - red) / ((nir + red + 0.5) * 1.5), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest. Values are the same as EOPro's SAVI. The output is clipped to the area and shown with the ylgn colour map from -1 to 1.",
         "keywords": [
-            "savi",
             "vegetation",
-            "index",
-            "sentinel2",
-            "analysis",
-            "remote sensing"
+            "savi"
         ],
         "language": "en",
         "license": "Apache-2.0",

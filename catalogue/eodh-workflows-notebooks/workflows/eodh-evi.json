@@ -12,12 +12,8 @@
         "title": "EVI",
         "description": "Calculates the Enhanced Vegetation Index, 2.5 * (nir - red) / (nir + 6 * red - 7.5 * blue + 1), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest. Values are the same as EOPro's EVI. The output is clipped to the area and shown with the ylgn colour map from -1 to 1.",
         "keywords": [
-            "evi",
             "vegetation",
-            "index",
-            "sentinel2",
-            "analysis",
-            "remote sensing"
+            "evi"
         ],
         "language": "en",
         "license": "Apache-2.0",

@@ -12,9 +12,8 @@
         "title": "Clip Asset",
         "description": "This workflow clips the main asset to the provided bounding box.",
         "keywords": [
-            "clip",
-            "bbox",
-            "subset"
+            "utility",
+            "clip"
         ],
         "language": "en",
         "license": "Apache-2.0",

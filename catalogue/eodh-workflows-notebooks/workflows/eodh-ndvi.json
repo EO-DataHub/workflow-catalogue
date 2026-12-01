@@ -12,12 +12,8 @@
         "title": "NDVI",
         "description": "Calculates the Normalised Difference Vegetation Index, (nir - red) / (nir + red), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest. Values are the same as EOPro's NDVI. The output is clipped to the area and shown with the ylgn colour map from -0.2 to 1.",
         "keywords": [
-            "ndvi",
             "vegetation",
-            "index",
-            "sentinel2",
-            "analysis",
-            "remote sensing"
+            "ndvi"
         ],
         "language": "en",
         "license": "Apache-2.0",

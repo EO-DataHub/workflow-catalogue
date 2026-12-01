@@ -12,10 +12,8 @@
         "title": "Pin Set Starter",
         "description": "Loads a saved set (pin set) from your workspace with pyeodh and shows its items: a table, a summary by collection, and a footprint map. Needs an EODH API token.",
         "keywords": [
-            "Pin set",
-            "Saved set",
-            "pyeodh",
-            "STAC"
+            "utility",
+            "saved set"
         ],
         "language": "en",
         "license": "Apache-2.0",

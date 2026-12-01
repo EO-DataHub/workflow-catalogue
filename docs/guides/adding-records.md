@@ -53,7 +53,7 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 | `properties.type`                  | Yes      | `"workflow"`                                             |
 | `properties.title`                 | Yes      | Human-readable title                                     |
 | `properties.description`           | Yes      | What the workflow does                                   |
-| `properties.keywords`              | Yes      | List of searchable keywords                              |
+| `properties.keywords`              | Yes      | Theme tag first, then a few search terms. See below      |
 | `properties.language`              | Yes      | Language code, e.g. `"en"`                               |
 | `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`             |
 | `properties.created`               | Yes      | ISO 8601 datetime                                        |
@@ -65,6 +65,22 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 | `properties.application:container` | Yes      | `true`                                                   |
 | `properties.application:language`  | Yes      | `"CWL"`                                                  |
 | `properties.extent`                | No       | Spatial and temporal extent                              |
+
+## Keywords
+
+The first keyword is the record's theme tag. Use one of these lowercase tags:
+
+| Tag          | Use for                                               |
+| ------------ | ----------------------------------------------------- |
+| `vegetation` | Vegetation indices and crop health                    |
+| `water`      | Water detection and water indices                     |
+| `fire`       | Burn and fire severity                                |
+| `land-cover` | Land cover classification                             |
+| `utility`    | General tools, such as clipping or loading saved sets |
+
+The Resource Catalogue UI shows these tags as filters on the processes page and in the run panel. The filter matches exactly and is case-sensitive, so `Vegetation` does not match `vegetation`. If no tag fits, discuss a new one before adding it, because the UI keeps its own copy of this list.
+
+After the theme tag, add one or two terms that people search for, such as the index name (`ndvi`). Keep the list short. Do not add terms that every record has, such as `sentinel-2` or `remote sensing`. Text search already looks at the title and description.
 
 ## Notebook record fields
 

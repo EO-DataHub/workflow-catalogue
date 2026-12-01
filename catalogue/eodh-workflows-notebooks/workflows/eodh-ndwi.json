@@ -12,12 +12,8 @@
         "title": "NDWI",
         "description": "Calculates the Normalised Difference Water Index, (green - nir) / (green + nir), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest. High values are water. Values are the same as EOPro's NDWI. The output is clipped to the area and shown with the rdbu colour map from -1 to 1, so water shows blue.",
         "keywords": [
-            "ndwi",
             "water",
-            "index",
-            "sentinel2",
-            "analysis",
-            "remote sensing"
+            "ndwi"
         ],
         "language": "en",
         "license": "Apache-2.0",
