@@ -307,9 +307,10 @@ def test_workflow_fixture_inputs_have_cwl_type(workflow_definition_path: Path) -
         assert "cwlType" in param, name
 
 
+# clip-workflow is out of the catalogue for now, so its record is kept as test data
 @pytest.mark.parametrize("record_id", ["clip-workflow"])
-def test_catalogue_stac_item_workflow_inputs(record_id: str) -> None:
-    data = json.loads((WORKFLOWS_NOTEBOOKS_DIR / "workflows" / f"{record_id}.json").read_text(encoding="utf-8"))
+def test_stac_item_workflow_inputs(record_id: str) -> None:
+    data = json.loads((TEST_DATA_DIR / "workflows" / f"{record_id}.json").read_text(encoding="utf-8"))
     params = data["properties"]["inputParameters"]
 
     stac_item = params["stac_item"]
