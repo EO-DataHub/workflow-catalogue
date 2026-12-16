@@ -10,12 +10,11 @@
         "updated": "2026-10-08T00:00:00Z",
         "type": "notebook",
         "title": "Pin Set Starter",
+        "summary": "Opens a saved set from your workspace and shows its items in a table and on a map.",
         "description": "Loads a saved set (pin set) from your workspace with pyeodh and shows its items: a table, a summary by collection, and a footprint map. Needs an EODH API token.",
         "keywords": [
-            "Pin set",
-            "Saved set",
-            "pyeodh",
-            "STAC"
+            "utility",
+            "saved set"
         ],
         "language": "en",
         "license": "Apache-2.0",

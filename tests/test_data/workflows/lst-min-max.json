@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "workflow",
         "title": "Land Surface Temperature (LST) - Monthly (avg), Day & Night",
+        "summary": "Monthly average daytime and nighttime land surface temperature for an area.",
         "description": "This workflow provides monthly average daytime and nighttime land surface temperature observations for specified assets across the World, derived from the Sentinel Sea and Land Surface Temperature Radiometer (SLSTR). Data is available from 1st January 2016 onwards.",
         "keywords": [
             "land surface temperature",

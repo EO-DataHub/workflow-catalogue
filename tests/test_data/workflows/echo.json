@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "workflow",
         "title": "Echo",
+        "summary": "This workflow echoes the input assets.",
         "description": "This workflow echoes the input assets. It's a simple test workflow that returns the input parameters back to the caller, useful for testing and debugging workflow execution infrastructure.",
         "keywords": [
             "echo",

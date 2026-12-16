@@ -63,9 +63,33 @@
         },
         {
             "rel": "item",
-            "href": "./workflows/ndvi-workflow.json",
+            "href": "./workflows/eodh-ndvi.json",
             "type": "application/geo+json",
-            "title": "NDVI Calculation Workflow"
+            "title": "NDVI"
+        },
+        {
+            "rel": "item",
+            "href": "./workflows/eodh-evi.json",
+            "type": "application/geo+json",
+            "title": "EVI"
+        },
+        {
+            "rel": "item",
+            "href": "./workflows/eodh-savi.json",
+            "type": "application/geo+json",
+            "title": "SAVI"
+        },
+        {
+            "rel": "item",
+            "href": "./workflows/eodh-nbr.json",
+            "type": "application/geo+json",
+            "title": "NBR"
+        },
+        {
+            "rel": "item",
+            "href": "./workflows/eodh-ndwi.json",
+            "type": "application/geo+json",
+            "title": "NDWI"
         },
         {
             "rel": "item",
