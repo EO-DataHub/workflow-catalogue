@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 from pydantic import ValidationError
 
 from workflow_catalogue.consts import directories
+from workflow_catalogue.schemas.base_record import SUMMARY_MAX_LENGTH
 from workflow_catalogue.schemas.catalogue import EodhCatalogue
 from workflow_catalogue.schemas.common import HubType, InputParameter
 from workflow_catalogue.schemas.notebook import EodhNotebookRecord
@@ -139,6 +140,7 @@ def _value(field: object) -> object:
         ("aoi", "string"),
         ("bbox", "string"),
         ("date", "string"),
+        ("date-range", "string"),
         ("date-range", "string[]"),
     ],
 )
@@ -246,7 +248,6 @@ def test_input_parameter_rejects_stac_search_directory_and_suggests_stac_items()
         ("bbox", "Directory"),
         ("bbox", "string[]"),
         ("date", "string[]"),
-        ("date-range", "string"),
         ("date-range", "Directory"),
         ("pin-set", "string"),
         ("pin-set", "Directory"),
@@ -259,7 +260,9 @@ def test_input_parameter_rejects_hub_type_that_does_not_fit_cwl_type(hub_type: s
 
 def test_workflow_record_rejects_hub_type_that_does_not_fit_cwl_type() -> None:
     with pytest.raises(ValidationError, match="cwlType"):
-        EodhWorkflowRecord.model_validate(_workflow_with_input(_workflow_param(hubType="date-range", cwlType="string")))
+        EodhWorkflowRecord.model_validate(
+            _workflow_with_input(_workflow_param(hubType="date-range", cwlType="Directory"))
+        )
 
 
 def test_workflow_input_rejects_unknown_field() -> None:
@@ -298,9 +301,10 @@ def test_workflow_fixture_inputs_have_cwl_type(workflow_definition_path: Path) -
         assert "cwlType" in param, name
 
 
-@pytest.mark.parametrize("record_id", ["ndvi-workflow", "ndwi-workflow", "clip-workflow"])
-def test_catalogue_stac_item_workflow_inputs(record_id: str) -> None:
-    data = json.loads((WORKFLOWS_NOTEBOOKS_DIR / "workflows" / f"{record_id}.json").read_text(encoding="utf-8"))
+# clip-workflow is out of the catalogue for now, so its record is kept as test data
+@pytest.mark.parametrize("record_id", ["clip-workflow"])
+def test_stac_item_workflow_inputs(record_id: str) -> None:
+    data = json.loads((TEST_DATA_DIR / "workflows" / f"{record_id}.json").read_text(encoding="utf-8"))
     params = data["properties"]["inputParameters"]
 
     stac_item = params["stac_item"]
@@ -338,3 +342,28 @@ def test_catalogue_pin_set_starter_inputs() -> None:
 
     assert params["PIN_SET_ID"]["hubType"] == "pin-set"
     assert params["PIN_SET_ID"]["type"] == "text"
+
+
+def _ndvi_workflow() -> dict[str, Any]:
+    return cast("dict[str, Any]", json.loads((TEST_DATA_DIR / "workflows" / "ndvi-workflow.json").read_text("utf-8")))
+
+
+def test_record_without_summary_is_rejected() -> None:
+    record = _ndvi_workflow()
+    del record["properties"]["summary"]
+    with pytest.raises(ValidationError, match="summary"):
+        EodhWorkflowRecord.model_validate(record)
+
+
+@pytest.mark.parametrize("summary", ["", "x" * (SUMMARY_MAX_LENGTH + 1)], ids=["empty", "too-long"])
+def test_record_with_bad_summary_length_is_rejected(summary: str) -> None:
+    record = _ndvi_workflow()
+    record["properties"]["summary"] = summary
+    with pytest.raises(ValidationError, match="summary"):
+        EodhWorkflowRecord.model_validate(record)
+
+
+def test_record_with_longest_summary_is_accepted() -> None:
+    record = _ndvi_workflow()
+    record["properties"]["summary"] = "x" * SUMMARY_MAX_LENGTH
+    EodhWorkflowRecord.model_validate(record)

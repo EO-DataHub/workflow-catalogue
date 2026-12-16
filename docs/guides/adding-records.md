@@ -22,7 +22,7 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 
 1. **Copy a template** from the appropriate directory:
 
-    - Workflow: `catalogue/eodh-workflows-notebooks/workflows/ndvi-workflow.json`
+    - Workflow: `catalogue/eodh-workflows-notebooks/workflows/eodh-ndwi.json`
     - Notebook: `catalogue/eodh-workflows-notebooks/notebooks/ndvi_calculation.json`
 
 2. **Rename the file** to match the record ID. The filename stem must equal the `id` field:
@@ -44,27 +44,50 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 
 ## Workflow record fields
 
-| Field                              | Required | Description                                              |
-| ---------------------------------- | -------- | -------------------------------------------------------- |
-| `id`                               | Yes      | Unique identifier, must match filename                   |
-| `type`                             | Yes      | Always `"Feature"`                                       |
-| `geometry`                         | Yes      | GeoJSON geometry or `null` for global                    |
-| `conformsTo`                       | Yes      | `["http://www.opengis.net/doc/IS/ogcapi-records-1/1.0"]` |
-| `properties.type`                  | Yes      | `"workflow"`                                             |
-| `properties.title`                 | Yes      | Human-readable title                                     |
-| `properties.description`           | Yes      | What the workflow does                                   |
-| `properties.keywords`              | Yes      | List of searchable keywords                              |
-| `properties.language`              | Yes      | Language code, e.g. `"en"`                               |
-| `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`             |
-| `properties.created`               | Yes      | ISO 8601 datetime                                        |
-| `properties.updated`               | Yes      | ISO 8601 datetime                                        |
-| `properties.applicableCollections` | Yes      | List of STAC collection URLs this workflow operates on   |
-| `properties.contacts`              | Yes      | At least one contact with name, organization, and roles  |
-| `properties.inputParameters`       | Yes      | Map of parameter name to an input object. See below      |
-| `properties.application:type`      | Yes      | `"cwl"`                                                  |
-| `properties.application:container` | Yes      | `true`                                                   |
-| `properties.application:language`  | Yes      | `"CWL"`                                                  |
-| `properties.extent`                | No       | Spatial and temporal extent                              |
+| Field                              | Required | Description                                                   |
+| ---------------------------------- | -------- | ------------------------------------------------------------- |
+| `id`                               | Yes      | Unique identifier, must match filename                        |
+| `type`                             | Yes      | Always `"Feature"`                                            |
+| `geometry`                         | Yes      | GeoJSON geometry or `null` for global                         |
+| `conformsTo`                       | Yes      | `["http://www.opengis.net/doc/IS/ogcapi-records-1/1.0"]`      |
+| `properties.type`                  | Yes      | `"workflow"`                                                  |
+| `properties.title`                 | Yes      | Human-readable title                                          |
+| `properties.summary`               | Yes      | One line for process lists, at most 120 characters. See below |
+| `properties.description`           | Yes      | What the workflow does, in full                               |
+| `properties.keywords`              | Yes      | Theme tag first, then a few search terms. See below           |
+| `properties.language`              | Yes      | Language code, e.g. `"en"`                                    |
+| `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`                  |
+| `properties.created`               | Yes      | ISO 8601 datetime                                             |
+| `properties.updated`               | Yes      | ISO 8601 datetime                                             |
+| `properties.applicableCollections` | Yes      | List of STAC collection URLs this workflow operates on        |
+| `properties.contacts`              | Yes      | At least one contact with name, organization, and roles       |
+| `properties.inputParameters`       | Yes      | Map of parameter name to an input object. See below           |
+| `properties.application:type`      | Yes      | `"cwl"`                                                       |
+| `properties.application:container` | Yes      | `true`                                                        |
+| `properties.application:language`  | Yes      | `"CWL"`                                                       |
+| `properties.extent`                | No       | Spatial and temporal extent                                   |
+
+## Summary and description
+
+The run panel lists every process with its title and its `summary`. Write the summary as one plain sentence of at most 120 characters that says what the process gives the user, for example "Maps open water from one Sentinel-2 image over your area." Leave out formulas, band names, colour maps and other detail.
+
+Put that detail in `description`. The run form shows it on its About step.
+
+## Keywords
+
+The first keyword is the record's theme tag. Use one of these lowercase tags:
+
+| Tag          | Use for                                               |
+| ------------ | ----------------------------------------------------- |
+| `vegetation` | Vegetation indices and crop health                    |
+| `water`      | Water detection and water indices                     |
+| `fire`       | Burn and fire severity                                |
+| `land-cover` | Land cover classification                             |
+| `utility`    | General tools, such as clipping or loading saved sets |
+
+The Resource Catalogue UI shows these tags as filters on the processes page and in the run panel. The filter matches exactly and is case-sensitive, so `Vegetation` does not match `vegetation`. If no tag fits, discuss a new one before adding it, because the UI keeps its own copy of this list.
+
+After the theme tag, add one or two terms that people search for, such as the index name (`ndvi`). Keep the list short. Do not add terms that every record has, such as `sentinel-2` or `remote sensing`. Text search already looks at the title and description.
 
 ## Notebook record fields
 
@@ -144,7 +167,9 @@ Each input object accepts only the fields in this table. A record with any other
 | `aoi`         | An area of interest, as a GeoJSON string              | `string`                  |
 | `bbox`        | A bounding box, as `xmin,ymin,xmax,ymax` in EPSG:4326 | `string`                  |
 | `date`        | One date                                              | `string`                  |
-| `date-range`  | A start date and an end date                          | `string[]`                |
+| `date-range`  | A start date and an end date                          | `string` or `string[]`    |
+
+The Data Finder run panel sends a `date-range` input as one `start/end` string, so a workflow that it runs must use `string`.
 
 If the `hubType` and `cwlType` do not fit this table, the record fails validation. A `stac-search` input cannot be a `Directory`. To stage the results of a search, use `stac-items`.
 

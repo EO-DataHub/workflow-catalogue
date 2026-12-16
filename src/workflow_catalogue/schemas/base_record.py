@@ -10,6 +10,9 @@ from pydantic import BaseModel, Field
 
 from workflow_catalogue.schemas.common import Link, Role  # noqa: TC001
 
+# Long enough for one line in the run panel sidebar
+SUMMARY_MAX_LENGTH = 120
+
 
 class Type(Enum):
     """Type of catalogue record."""
@@ -34,6 +37,12 @@ class Properties(BaseModel):
     updated: datetime = Field(..., description="Last update timestamp in ISO 8601 format")
     type: Type = Field(..., description="Type of catalogue record")
     title: str = Field(..., description="Human-readable title", min_length=1)
+    summary: str = Field(
+        ...,
+        description="One-line summary shown in process lists. The description holds the detail",
+        min_length=1,
+        max_length=SUMMARY_MAX_LENGTH,
+    )
     description: str = Field(..., description="Detailed description of the workflow or notebook")
     keywords: list[str] = Field(..., description="Keywords for discovery and categorization", min_length=1)
     language: str = Field(pattern=r"^[a-z]{2}(-[A-Z]{2})?$", description="Language code (ISO 639-1)")
