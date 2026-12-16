@@ -6,12 +6,12 @@ user interface.
 
 It explains:
 
--   how `inputParameters` are defined in catalogue records
--   how they are matched to **platform context variables**
--   how those values are passed to workflows or notebooks as the
+- how `inputParameters` are defined in catalogue records
+- how they are matched to **platform context variables**
+- how those values are passed to workflows or notebooks as the
     `variables` payload
 
----
+______________________________________________________________________
 
 # 1. Platform variables
 
@@ -24,29 +24,29 @@ Common examples include:
 
 ### `STAC_ITEM_LINK`
 
--   **Value:** URL of the STAC Item `self` link.
--   **Use when:** the backend expects a direct URL to the STAC item.
+- **Value:** URL of the STAC Item `self` link.
+- **Use when:** the backend expects a direct URL to the STAC item.
 
----
+______________________________________________________________________
 
 ### `STAC_COLLECTION_NAME`
 
--   **Value:** `item.collection` (the string ID of the item's
+- **Value:** `item.collection` (the string ID of the item's
     collection).
--   **Use when:** the backend expects a collection identifier.
+- **Use when:** the backend expects a collection identifier.
 
----
+______________________________________________________________________
 
 ### `AOI`
 
--   **Value:** AOI geometry from the finder, serialized as a **GeoJSON
+- **Value:** AOI geometry from the finder, serialized as a **GeoJSON
     string**.
--   **Only set when:**
-    -   `includeAoi` is `true`, and
-    -   an AOI is present in the launch context.
--   **Use when:** the backend expects an AOI geometry parameter.
+- **Only set when:**
+    - `includeAoi` is `true`, and
+    - an AOI is present in the launch context.
+- **Use when:** the backend expects an AOI geometry parameter.
 
----
+______________________________________________________________________
 
 ### Important
 
@@ -56,7 +56,7 @@ variable**, it will **not be automatically populated**.
 Support for **manual parameter input in the UI** may be added in the
 future.
 
----
+______________________________________________________________________
 
 # 2. How parameters are resolved
 
@@ -72,7 +72,7 @@ backend.
 The resolution process differs slightly for **notebooks** and
 **workflows**.
 
----
+______________________________________________________________________
 
 # 3. Notebooks: matching by parameter key
 
@@ -83,24 +83,28 @@ variable name**.
 
 When launching a notebook:
 
-1.  The UI reads parameter keys from `properties.inputParameters` in the
+1. The UI reads parameter keys from `properties.inputParameters` in the
     notebooks JSON file.
-2.  For each key:
-    -   The system looks for a resolver with the **same name as the
+
+2. For each key:
+
+    - The system looks for a resolver with the **same name as the
         key**.
-    -   If a resolver exists, it is called using the launch context.
-3.  If the resolver returns a value that is **not**:
-    -   `null`
-    -   `undefined`
-    -   an empty string
+    - If a resolver exists, it is called using the launch context.
+
+3. If the resolver returns a value that is **not**:
+
+    - `null`
+    - `undefined`
+    - an empty string
 
     then the parameter is added to the `variables` payload.
 
----
+______________________________________________________________________
 
 ### Example notebook configuration
 
-``` json
+```json
 "inputParameters": {
   "STAC_ITEM_LINK": {
     "label": "STAC item link"
@@ -116,12 +120,12 @@ When launching a notebook:
 
 ### Notes
 
--   Parameter keys **must match platform variable names exactly**.
--   Fields such as `label` and `description` are **only used for
+- Parameter keys **must match platform variable names exactly**.
+- Fields such as `label` and `description` are **only used for
     display**.
--   Keys without a matching resolver are currently **ignored**.
+- Keys without a matching resolver are currently **ignored**.
 
----
+______________________________________________________________________
 
 # 4. Workflows: matching via `variableRef`
 
@@ -129,22 +133,22 @@ Workflow inputs support an additional mapping layer using `variableRef`.
 
 This allows you to:
 
--   expose **backend-specific parameter names** in the workflow record
--   map those names to **platform variables** used by the UI
+- expose **backend-specific parameter names** in the workflow record
+- map those names to **platform variables** used by the UI
 
 For example, your backend might expect parameters like:
 
--   `input_uri`
--   `collection`
--   `aoi_geojson`
+- `input_uri`
+- `collection`
+- `aoi_geojson`
 
 These can be mapped to platform variables.
 
----
+______________________________________________________________________
 
 ### Example workflow configuration
 
-``` json
+```json
 "inputParameters": {
   "input_uri": {
     "label": "Input STAC item",
@@ -163,11 +167,13 @@ These can be mapped to platform variables.
 
 In this example:
 
-  Workflow parameter   Platform variable
-  -------------------- ------------------------
-  `input_uri`          `STAC_ITEM_LINK`
-  `collection`         `STAC_COLLECTION_NAME`
-  `aoi_geojson`        `AOI`
+Workflow parameter Platform variable
+
+______________________________________________________________________
+
+`input_uri` `STAC_ITEM_LINK`
+`collection` `STAC_COLLECTION_NAME`
+`aoi_geojson` `AOI`
 
 The backend receives parameters using the **workflow key names**, while
 values are derived from **platform variables**.
