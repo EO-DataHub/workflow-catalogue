@@ -10,6 +10,7 @@
         "updated": "2026-11-26T00:00:00Z",
         "type": "workflow",
         "title": "dNBR burn severity",
+        "summary": "Maps burn severity by comparing a post-fire Sentinel-2 image with the clearest pre-fire image of the same tile.",
         "description": "Calculates the Differenced Normalised Burn Ratio (dNBR), NBR(baseline) - NBR(item), for one post-fire Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest, on the 10 m nir grid, and classifies it into the seven USGS burn-severity classes (Key & Benson, 2006). The baseline item is the item from the same collection and tile inside the baseline date range with the least cloud, ties going to the date closest to the input item. dNBR is shown with the rdylgn_r colour map from -1 to 1, and the classes with the USGS colours.",
         "keywords": [
             "fire",

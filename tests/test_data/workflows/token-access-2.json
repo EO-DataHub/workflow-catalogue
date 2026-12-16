@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "workflow",
         "title": "Token Access",
+        "summary": "This workflow tests the token access to the API.",
         "description": "This workflow tests the token access to the API. It validates authentication and authorization mechanisms for secure workflow execution.",
         "keywords": [
             "authentication",

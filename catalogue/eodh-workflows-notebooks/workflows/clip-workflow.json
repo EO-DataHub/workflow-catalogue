@@ -10,6 +10,7 @@
         "updated": "2026-03-15T00:00:00Z",
         "type": "workflow",
         "title": "Clip Asset",
+        "summary": "Clips an item's main asset to a bounding box.",
         "description": "This workflow clips the main asset to the provided bounding box.",
         "keywords": [
             "utility",
