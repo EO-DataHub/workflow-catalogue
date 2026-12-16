@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "notebook",
         "title": "View Stats",
+        "summary": "Look at some stats.",
         "description": "Look at some stats. This notebook provides statistical analysis and visualization of COG assets, including band statistics, histograms, and data distribution metrics.",
         "keywords": [
             "statistics",

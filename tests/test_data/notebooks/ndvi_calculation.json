@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "notebook",
         "title": "NDVI Calculation Notebook",
+        "summary": "Performs NDVI calculation on the selected COG asset.",
         "description": "Performs NDVI calculation on the selected COG asset. This interactive Jupyter notebook walks through the process of calculating the Normalized Difference Vegetation Index from Sentinel-2 data, including visualization and export options.",
         "keywords": [
             "ndvi",

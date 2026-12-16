@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 from pydantic import ValidationError
 
 from workflow_catalogue.consts import directories
+from workflow_catalogue.schemas.base_record import SUMMARY_MAX_LENGTH
 from workflow_catalogue.schemas.catalogue import EodhCatalogue
 from workflow_catalogue.schemas.common import HubType, InputParameter
 from workflow_catalogue.schemas.notebook import EodhNotebookRecord
@@ -98,12 +99,14 @@ def test_input_parameter_accepts_hub_type() -> None:
 def test_input_parameter_rejects_unknown_hub_type() -> None:
     with pytest.raises(ValidationError, match="hubType"):
         EodhNotebookRecord.model_validate(
-            _notebook_with_input({
-                "label": "Items",
-                "type": "text",
-                "hubType": "stac-collection",
-                "description": "Items",
-            }),
+            _notebook_with_input(
+                {
+                    "label": "Items",
+                    "type": "text",
+                    "hubType": "stac-collection",
+                    "description": "Items",
+                }
+            ),
         )
 
 
@@ -193,26 +196,30 @@ def test_workflow_input_without_hub_type_requires_cwl_type() -> None:
 def test_notebook_input_rejects_cwl_type() -> None:
     with pytest.raises(ValidationError, match="cwlType"):
         EodhNotebookRecord.model_validate(
-            _notebook_with_input({
-                "label": "Item",
-                "type": "text",
-                "hubType": "stac-item",
-                "cwlType": "string",
-                "description": "Item",
-            }),
+            _notebook_with_input(
+                {
+                    "label": "Item",
+                    "type": "text",
+                    "hubType": "stac-item",
+                    "cwlType": "string",
+                    "description": "Item",
+                }
+            ),
         )
 
 
 def test_notebook_input_rejects_staging() -> None:
     with pytest.raises(ValidationError, match="staging"):
         EodhNotebookRecord.model_validate(
-            _notebook_with_input({
-                "label": "Item",
-                "type": "text",
-                "hubType": "stac-item",
-                "staging": "assets",
-                "description": "Item",
-            }),
+            _notebook_with_input(
+                {
+                    "label": "Item",
+                    "type": "text",
+                    "hubType": "stac-item",
+                    "staging": "assets",
+                    "description": "Item",
+                }
+            ),
         )
 
 
@@ -340,3 +347,28 @@ def test_catalogue_pin_set_starter_inputs() -> None:
 
     assert params["PIN_SET_ID"]["hubType"] == "pin-set"
     assert params["PIN_SET_ID"]["type"] == "text"
+
+
+def _ndvi_workflow() -> dict[str, Any]:
+    return cast("dict[str, Any]", json.loads((TEST_DATA_DIR / "workflows" / "ndvi-workflow.json").read_text("utf-8")))
+
+
+def test_record_without_summary_is_rejected() -> None:
+    record = _ndvi_workflow()
+    del record["properties"]["summary"]
+    with pytest.raises(ValidationError, match="summary"):
+        EodhWorkflowRecord.model_validate(record)
+
+
+@pytest.mark.parametrize("summary", ["", "x" * (SUMMARY_MAX_LENGTH + 1)], ids=["empty", "too-long"])
+def test_record_with_bad_summary_length_is_rejected(summary: str) -> None:
+    record = _ndvi_workflow()
+    record["properties"]["summary"] = summary
+    with pytest.raises(ValidationError, match="summary"):
+        EodhWorkflowRecord.model_validate(record)
+
+
+def test_record_with_longest_summary_is_accepted() -> None:
+    record = _ndvi_workflow()
+    record["properties"]["summary"] = "x" * SUMMARY_MAX_LENGTH
+    EodhWorkflowRecord.model_validate(record)

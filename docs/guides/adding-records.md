@@ -52,7 +52,8 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 | `conformsTo`                       | Yes      | `["http://www.opengis.net/doc/IS/ogcapi-records-1/1.0"]` |
 | `properties.type`                  | Yes      | `"workflow"`                                             |
 | `properties.title`                 | Yes      | Human-readable title                                     |
-| `properties.description`           | Yes      | What the workflow does                                   |
+| `properties.summary`               | Yes      | One line for process lists, at most 120 characters. See below |
+| `properties.description`           | Yes      | What the workflow does, in full                          |
 | `properties.keywords`              | Yes      | Theme tag first, then a few search terms. See below      |
 | `properties.language`              | Yes      | Language code, e.g. `"en"`                               |
 | `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`             |
@@ -65,6 +66,12 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 | `properties.application:container` | Yes      | `true`                                                   |
 | `properties.application:language`  | Yes      | `"CWL"`                                                  |
 | `properties.extent`                | No       | Spatial and temporal extent                              |
+
+## Summary and description
+
+The run panel lists every process with its title and its `summary`. Write the summary as one plain sentence of at most 120 characters that says what the process gives the user, for example "Maps open water from one Sentinel-2 image over your area." Leave out formulas, band names, colour maps and other detail.
+
+Put that detail in `description`. The run form shows it on its About step.
 
 ## Keywords
 

@@ -10,6 +10,7 @@
         "updated": "2026-12-16T00:00:00Z",
         "type": "workflow",
         "title": "NBR",
+        "summary": "Highlights burnt areas in one Sentinel-2 image over your area.",
         "description": "Calculates the Normalised Burn Ratio, (nir - swir22) / (nir + swir22), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest, on the 10 m nir grid. Values are the same as EOPro's NBR. The output covers the area of interest, or the whole scene if no area is given, and is shown with the rdylgn colour map from -1 to 1.",
         "keywords": [
             "fire",

@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "notebook",
         "title": "Mean Value Calculation Notebook",
+        "summary": "Calculates the mean value of the selected COG assets.",
         "description": "Calculates the mean value of the selected COG assets. This notebook performs temporal or spatial mean calculations across multiple COG files, useful for time-series analysis and change detection.",
         "keywords": [
             "mean",

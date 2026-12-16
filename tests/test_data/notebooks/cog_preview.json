@@ -10,6 +10,7 @@
         "updated": "2024-10-14T00:00:00Z",
         "type": "notebook",
         "title": "COG Preview Notebook",
+        "summary": "Previews the selected COG asset.",
         "description": "Previews the selected COG asset. This notebook provides quick visualization capabilities for Cloud Optimized GeoTIFFs, allowing users to inspect data quality and coverage before further processing.",
         "keywords": [
             "cog",

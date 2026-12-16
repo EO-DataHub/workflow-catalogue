@@ -10,6 +10,7 @@
         "updated": "2026-12-16T00:00:00Z",
         "type": "workflow",
         "title": "NDVI",
+        "summary": "Maps vegetation health from one Sentinel-2 image over your area.",
         "description": "Calculates the Normalised Difference Vegetation Index, (nir - red) / (nir + red), for one Sentinel-2 L2A or Sentinel-2 ARD item over an area of interest. Values are the same as EOPro's NDVI. The output covers the area of interest, or the whole scene if no area is given, and is shown with the ylgn colour map from -0.2 to 1.",
         "keywords": [
             "vegetation",
