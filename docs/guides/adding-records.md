@@ -44,28 +44,28 @@ To add a new collection, create a new directory under `catalogue/` with a `catal
 
 ## Workflow record fields
 
-| Field                              | Required | Description                                              |
-| ---------------------------------- | -------- | -------------------------------------------------------- |
-| `id`                               | Yes      | Unique identifier, must match filename                   |
-| `type`                             | Yes      | Always `"Feature"`                                       |
-| `geometry`                         | Yes      | GeoJSON geometry or `null` for global                    |
-| `conformsTo`                       | Yes      | `["http://www.opengis.net/doc/IS/ogcapi-records-1/1.0"]` |
-| `properties.type`                  | Yes      | `"workflow"`                                             |
-| `properties.title`                 | Yes      | Human-readable title                                     |
+| Field                              | Required | Description                                                   |
+| ---------------------------------- | -------- | ------------------------------------------------------------- |
+| `id`                               | Yes      | Unique identifier, must match filename                        |
+| `type`                             | Yes      | Always `"Feature"`                                            |
+| `geometry`                         | Yes      | GeoJSON geometry or `null` for global                         |
+| `conformsTo`                       | Yes      | `["http://www.opengis.net/doc/IS/ogcapi-records-1/1.0"]`      |
+| `properties.type`                  | Yes      | `"workflow"`                                                  |
+| `properties.title`                 | Yes      | Human-readable title                                          |
 | `properties.summary`               | Yes      | One line for process lists, at most 120 characters. See below |
-| `properties.description`           | Yes      | What the workflow does, in full                          |
-| `properties.keywords`              | Yes      | Theme tag first, then a few search terms. See below      |
-| `properties.language`              | Yes      | Language code, e.g. `"en"`                               |
-| `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`             |
-| `properties.created`               | Yes      | ISO 8601 datetime                                        |
-| `properties.updated`               | Yes      | ISO 8601 datetime                                        |
-| `properties.applicableCollections` | Yes      | List of STAC collection URLs this workflow operates on   |
-| `properties.contacts`              | Yes      | At least one contact with name, organization, and roles  |
-| `properties.inputParameters`       | Yes      | Map of parameter name to an input object. See below      |
-| `properties.application:type`      | Yes      | `"cwl"`                                                  |
-| `properties.application:container` | Yes      | `true`                                                   |
-| `properties.application:language`  | Yes      | `"CWL"`                                                  |
-| `properties.extent`                | No       | Spatial and temporal extent                              |
+| `properties.description`           | Yes      | What the workflow does, in full                               |
+| `properties.keywords`              | Yes      | Theme tag first, then a few search terms. See below           |
+| `properties.language`              | Yes      | Language code, e.g. `"en"`                                    |
+| `properties.license`               | Yes      | SPDX license identifier, e.g. `"Apache-2.0"`                  |
+| `properties.created`               | Yes      | ISO 8601 datetime                                             |
+| `properties.updated`               | Yes      | ISO 8601 datetime                                             |
+| `properties.applicableCollections` | Yes      | List of STAC collection URLs this workflow operates on        |
+| `properties.contacts`              | Yes      | At least one contact with name, organization, and roles       |
+| `properties.inputParameters`       | Yes      | Map of parameter name to an input object. See below           |
+| `properties.application:type`      | Yes      | `"cwl"`                                                       |
+| `properties.application:container` | Yes      | `true`                                                        |
+| `properties.application:language`  | Yes      | `"CWL"`                                                       |
+| `properties.extent`                | No       | Spatial and temporal extent                                   |
 
 ## Summary and description
 
